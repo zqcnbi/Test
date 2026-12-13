@@ -63,6 +63,21 @@ h2{font-size:25px;letter-spacing:-.03em;margin:5px 0 0}
 footer{border-top:1px solid var(--line);padding:25px 0 35px;color:#7788a4;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:760px){.tools-featured{padding:20px 14px 25px;margin-bottom:30px}.tools-featured h2{font-size:26px}.hero{padding:76px 0 65px}nav{gap:14px}.grid{grid-template-columns:1fr}.card{min-height:0}.about{grid-template-columns:1fr}.section{padding-bottom:45px}.sectionhead{align-items:start;flex-direction:column;gap:5px}}
 @media(max-width:430px){.wrap{width:calc(100% - 30px)}header{height:66px}nav{gap:11px;font-size:11px}.brand{font-size:13px}h1{font-size:52px}}
+
+/* Compact toolbox cards */
+.tools-featured .grid{gap:10px}
+.tools-featured .card{min-height:112px;padding:12px;border-radius:12px;gap:7px}
+.tools-featured .card .icon{width:30px;height:30px;margin-bottom:5px;font-size:16px}
+.tools-featured .card h3{font-size:14px;line-height:1.35;margin:0 0 4px}
+.tools-featured .card p{font-size:11px;line-height:1.5;margin:0}
+.tool-group{margin-top:18px}
+.tool-group>h3{font-size:14px;margin-bottom:9px}
+@media(max-width:760px){
+  .tools-featured .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .tools-featured .card{min-height:104px;padding:10px}
+  .tools-featured .card h3{font-size:13px}
+  .tools-featured .card p{font-size:10px}
+}
 </style>
 </head>
 <body>
