@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1218">
+<meta name="description" content="在 Android 与 Windows 设备之间通过 WebRTC P2P 直连传输文件。">
+<title>跨设备文件互传 — ZQCNBI</title>
+<link rel="stylesheet" href="./transfer.css">
+</head>
+<body>
+<div class="shell">
+<header class="topbar"><a class="brand" href="/">ZQ<span>CNBI</span></a><a class="back" href="/">返回工具箱</a></header>
+<main>
+<section class="intro"><div class="eyebrow"><span class="dot"></span> WEBRTC · PEER TO PEER</div><h1>跨设备<span>文件互传</span></h1><p>Android 与 Windows 之间直接传文件。局域网优先尝试直连，跨网络通过 STUN 协助建立 P2P 连接。</p></section>
+<section class="panel">
+<div class="panel-head"><div><h2>建立连接</h2><p>一台设备创建配对，另一台设备加入。</p></div><span class="status" id="status">尚未连接</span></div>
+<div class="actions"><button class="btn primary" id="create">创建配对</button><button class="btn" id="disconnect" disabled>断开连接</button></div>
+<div class="share" id="share" hidden><label for="share-link">配对链接（发给另一台设备）</label><div class="copyrow"><input id="share-link" readonly><button class="btn small" id="copy">复制</button></div><p class="note">链接包含一次性临时凭据，请只发给可信任的接收设备。房间约 10 分钟后失效。</p></div>
+<div class="join"><label for="join-link">加入配对</label><div class="copyrow"><input id="join-link" placeholder="粘贴另一台设备发来的配对链接"><button class="btn small" id="join">加入</button></div></div>
+<details class="advanced"><summary>连接服务设置</summary><label for="signal-url">Cloudflare 信令服务地址</label><input id="signal-url" value="https://signal.nb.baba.lat" spellcheck="false"><p class="note">需要先部署本项目的 Cloudflare Worker，并将域名指向该 Worker。信令服务只交换连接信息，不接收文件。</p><button class="btn small" id="save-signal">保存地址</button></details>
+</section>
+<section class="panel transfer-panel">
+<div class="panel-head"><div><h2>文件传输</h2><p>连接成功后，双方均可发送文件。</p></div><span class="connection" id="connection">等待连接</span></div>
+<div class="file-actions"><input id="file-input" type="file" multiple hidden><button class="btn primary" id="choose" disabled>选择文件并发送</button><span class="note" id="device-hint">请先建立设备连接</span></div>
+<div class="progress-wrap" id="progress-wrap" hidden><div class="progress-label"><span id="progress-name">文件传输中</span><span id="progress-value">0%</span></div><progress id="progress" max="100" value="0"></progress><div class="progress-label muted"><span id="progress-detail">准备中</span><span id="progress-speed"></span></div></div>
+<div class="incoming" id="incoming" hidden><div><strong id="incoming-name">收到文件</strong><p id="incoming-detail"></p></div><div class="actions"><button class="btn primary small" id="accept">接收</button><button class="btn small" id="reject">拒绝</button></div></div>
+<div class="log" id="log" role="status" aria-live="polite">连接建立后，传输状态会显示在这里。</div>
+</section>
+<section class="panel info">
+<h2>连接与隐私说明</h2>
+<ul>
+<li><strong>文件传输：</strong>通过 WebRTC DataChannel 在两台设备间传输，正常直连时文件不会经过本网站或 Cloudflare Worker。</li>
+<li><strong>局域网：</strong>同一网络且路由器允许设备互访时，可能直接走局域网链路；访客网络隔离、VLAN 或防火墙可能阻止直连。</li>
+<li><strong>跨网络：</strong>使用 STUN 尝试 NAT 穿透。部分运营商网络、对称 NAT 或防火墙环境无法直连；当前版本不会偷偷改为服务器中转。</li>
+<li><strong>网络地址：</strong>P2P 建连会向通信对端暴露建立连接所需的网络地址；STUN 服务也会看到请求来源 IP。</li>
+<li><strong>文件安全：</strong>接收文件前需要手动确认。接收内容由浏览器暂存内存，建议保持页面在前台；超大文件可能受手机内存限制。</li>
+</ul>
+</section>
+</main>
+<footer>© 2026 ZQCNBI · 文件由设备之间直接传输</footer>
+</div>
+<script src="./transfer.js" defer></script>
+</body>
+</html>
