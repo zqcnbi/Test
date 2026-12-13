@@ -31,6 +31,15 @@ signal.nb.baba.lat
 
 然后打开 `tools/transfer/transfer.js`，确认 `DEFAULT_SIGNAL` 与实际 Worker 地址一致。若暂时不配置自定义域名，可将默认地址改为 Cloudflare 分配的 `workers.dev` 地址，或在互传页面“连接服务设置”中填写。
 
+## GitHub Actions 自动部署（可选）
+
+如希望合并到 `main` 后自动部署，在 GitHub 仓库 Settings → Secrets and variables → Actions 中添加：
+
+- `CLOUDFLARE_API_TOKEN`：具备 Workers Scripts 编辑与 Durable Objects 部署所需权限的 API Token。
+- `CLOUDFLARE_ACCOUNT_ID`：Cloudflare 账户 ID。
+
+工作流只在这两个 Secret 都存在时部署；未配置时会明确跳过，不会影响 GitHub Pages。
+
 ## 本地检查
 
 ```bash
