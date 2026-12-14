@@ -1,15 +1,4 @@
 {
   "schemaVersion": 1,
-  "items": [
-    {
-      "name": "黑夜下载",
-      "type": "apk",
-      "description": "黑夜下载 Android 安装包。文件来自 GitHub Releases：黑夜下载。",
-      "filename": "default.apk",
-      "size": "33.1 MB",
-      "version": "Apk",
-      "updatedAt": "2026-12-13",
-      "url": "https://github.com/zqcnbi/test1/releases/download/Apk/default.apk"
-    }
-  ]
+  "items": []
 }
