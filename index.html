@@ -8,7 +8,7 @@
 <title>ZQCNBI — 个人主页与常用工具箱</title>
 <meta name="description" content="ZQCNBI 的个人主页，收藏 AI、网络诊断、电工计算、地图与办公等常用在线工具，并记录技术探索与开源项目。">
 <link rel="canonical" href="https://nb.baba.lat/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1218'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='700' text-anchor='middle' fill='%23f4b942' font-family='sans-serif'%3EZQ%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e1218'/%3E%3Ctext x='32' y='43' font-size='30' font-weight='700' text-anchor='middle' fill='%23F97316' font-family='sans-serif'%3EZQ%3C/text%3E%3C/svg%3E">
 <meta property="og:title" content="ZQCNBI — 个人主页与常用工具箱">
 <meta property="og:description" content="保持好奇，持续探索。常用在线工具一站收藏。">
 <meta property="og:type" content="website">
@@ -24,7 +24,7 @@
 :root{color-scheme:dark;
 --bg:#0e1218;--surface:#141a23;--surface-2:#19212c;
 --line:rgba(160,175,195,.14);--line-strong:rgba(160,175,195,.28);
---text:#e9edf2;--muted:#97a3b3;--dim:#7d8999;
+--text:#E9EDF2;--muted:#97a3b3;--dim:#7d8999;
 --accent:#f4b942;--accent-ink:#1b1303;--accent-soft:rgba(244,185,66,.12);--ok:#62c8b8;
 --max:1080px;
 --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
@@ -156,6 +156,82 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--dim);fon
   html{scroll-behavior:auto}
   *,*::before,*::after{transition:none!important}
 }
+
+/* ── Layout refresh · industrial editorial ── */
+:root{--max:1160px}
+body{background:radial-gradient(760px 420px at 88% 0,rgba(244,185,66,.11),transparent 68%),radial-gradient(700px 520px at -18% 34%,rgba(80,120,180,.09),transparent 70%),var(--bg)}
+.wrap{width:min(var(--max),calc(100% - 48px))}
+header{height:74px;position:sticky;top:0;z-index:30;background:rgba(14,18,24,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.brand{font-size:16px;letter-spacing:.15em}
+nav{gap:9px}
+nav a{padding:8px 12px;border-radius:9px}
+nav a:hover{background:var(--surface-2)}
+nav .nav-tools{border-color:rgba(244,185,66,.3)}
+.home-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr);gap:28px;align-items:center;min-height:330px;margin:30px 0 34px;padding:42px 46px;border:1px solid rgba(244,185,66,.22);border-radius:24px;background:linear-gradient(112deg,rgba(244,185,66,.09),transparent 45%),linear-gradient(135deg,#141a23 0%,#141a23 58%,#19212c 100%);box-shadow:0 22px 70px rgba(0,0,0,.18)}
+.home-hero:after{content:"";position:absolute;width:380px;height:380px;right:10%;top:-250px;border:1px solid rgba(244,185,66,.16);border-radius:50%;box-shadow:0 0 0 35px rgba(244,185,66,.025),0 0 0 75px rgba(244,185,66,.02);pointer-events:none}
+.hero-copy,.hero-side{position:relative;z-index:1}
+.hero-label{display:flex;align-items:center;gap:9px;color:#f4b942;font-size:11px;font-weight:750;letter-spacing:.18em}
+.hero-pulse{width:7px;height:7px;border-radius:50%;background:#f4b942;box-shadow:0 0 13px rgba(244,185,66,.8)}
+.home-hero h2{max-width:700px;margin:17px 0 12px;font-size:clamp(30px,4.6vw,48px);line-height:1.18;letter-spacing:-.035em;font-weight:780}
+.home-hero h2 span{color:#f4b942}
+.home-hero p{max-width:610px;margin:0;color:#97a3b3;font-size:15px;line-height:1.85}
+.hero-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:25px}
+.hero-btn{display:inline-flex;align-items:center;gap:18px;padding:11px 17px;border:1px solid var(--line-strong);border-radius:10px;font-size:13px;font-weight:700;transition:transform .2s,border-color .2s,background .2s}
+.hero-btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.hero-btn-secondary{background:rgba(255,255,255,.025);color:var(--text)}
+.hero-btn:hover{transform:translateY(-2px);border-color:var(--accent)}
+.hero-side{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;max-width:350px;justify-self:end;width:100%}
+.hero-orbit{grid-column:1/-1;position:relative;height:155px;display:grid;place-items:center}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;width:142px;height:142px;border:1px solid rgba(244,185,66,.24);border-radius:50%}
+.hero-orbit:after{width:188px;height:188px;border-color:rgba(244,185,66,.10)}
+.orbit-core{width:88px;height:88px;display:grid;place-items:center;border:1px solid rgba(244,185,66,.55);border-radius:25px;background:linear-gradient(145deg,#19212c,#141a23);box-shadow:0 0 42px rgba(244,185,66,.15);font-size:25px;font-weight:850;letter-spacing:.08em}
+.orbit-core span{color:var(--accent)}
+.hero-orbit i,.hero-orbit b{position:absolute;width:9px;height:9px;border-radius:50%;background:#f4b942;box-shadow:0 0 14px #f4b942}
+.hero-orbit i{top:12px;right:24%}.hero-orbit b{bottom:14px;left:22%;width:6px;height:6px;background:#f4b942}
+.hero-stat{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:rgba(14,18,24,.28)}
+.hero-stat strong{display:block;font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}
+.hero-stat strong span{color:var(--accent)}
+.hero-stat small{color:var(--dim);font-size:11px}
+.hero-footnote{grid-column:1/-1;text-align:right;color:#7d8999;font-size:11px;letter-spacing:.12em}
+.section{padding:20px 0 48px}
+.sectionhead{margin-bottom:20px}
+.kicker{font-weight:750}
+h2{font-size:26px}
+.tools{padding:25px 25px 30px;margin:0 0 42px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.018),transparent 38%),var(--surface);box-shadow:0 16px 48px rgba(0,0,0,.12)}
+.tools h2{font-size:27px}
+.tool-intro{max-width:720px}
+.grid{gap:12px}
+.card{min-height:122px;padding:14px;border-radius:13px;background:linear-gradient(145deg,rgba(255,255,255,.018),transparent 65%),var(--surface-2)}
+.card h4{font-size:14px}
+.pcard,.panel{box-shadow:0 12px 32px rgba(0,0,0,.10)}
+.pcard{min-height:148px;border-radius:16px;padding:20px}
+.panel{border-radius:18px}
+footer{margin-top:18px}
+@media(hover:hover){.hero-btn:hover{box-shadow:0 8px 24px rgba(244,185,66,.12)}}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 30px)}
+ header{height:62px}
+ nav{gap:3px}
+ nav a{padding:7px 8px}
+ .home-hero{grid-template-columns:1fr;gap:18px;min-height:0;margin:18px 0 25px;padding:27px 22px;border-radius:19px}
+ .home-hero h2{font-size:clamp(29px,8vw,39px)}
+ .home-hero p{font-size:14px}
+ .hero-side{max-width:none;grid-template-columns:1fr 1fr;justify-self:stretch}
+ .hero-orbit{height:125px}
+ .hero-orbit:before{width:112px;height:112px}.hero-orbit:after{width:150px;height:150px}
+ .orbit-core{width:70px;height:70px;border-radius:20px;font-size:21px}
+ .hero-stat{padding:10px 12px}
+ .hero-stat strong{font-size:22px}
+ .hero-footnote{font-size:10px}
+ .tools{padding:17px 14px 22px;margin-bottom:30px}
+ .section{padding-bottom:34px}
+}
+@media(max-width:390px){nav{font-size:12px}.brand{font-size:12px}.home-hero{padding:24px 17px}.hero-actions{gap:8px}.hero-btn{padding:10px 12px}}
+
+
+/* Hero headline scale adjustment */
+.home-hero h2{font-size:clamp(27px,3.7vw,38px);line-height:1.24}
+@media(max-width:760px){.home-hero h2{font-size:clamp(25px,6.7vw,32px)}}
 </style>
 </head>
 <body>
@@ -164,10 +240,11 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--dim);fon
 <div class="wrap">
 <header>
 <a class="brand" href="#top" aria-label="ZQCNBI 首页">ZQ<span>CNBI</span></a>
-<nav aria-label="主导航"><a class="nav-tools" href="#tools">常用工具</a><a id="nav-projects" href="#projects" hidden>项目</a><a href="#about">关于</a><a href="#links">链接</a></nav>
+<nav aria-label="主导航"><a class="nav-tools" href="#tools">常用工具</a><a href="downloads/">下载中心</a><a id="nav-projects" href="#projects" hidden>项目</a><a href="#about">关于</a><a href="#links">链接</a></nav>
 </header>
 <main id="top">
 <h1 class="sr-only">ZQCNBI — 个人主页与常用工具箱</h1>
+
 
 <section class="section tools" id="tools">
 <div class="sectionhead"><div><div class="kicker">TOOLBOX</div><h2>常用工具箱</h2><p class="tool-intro">点击卡片即可使用。点右上角的星标收藏，收藏的工具会固定在最前面。</p></div><div class="hint">共 45 个工具</div></div>
@@ -205,17 +282,17 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--dim);fon
 <div class="tool" data-id="https://www.amap.com/" data-search="高德地图 国内道路、地点搜索与路线规划。 www.amap.com 卫星地图与地理信息 地图"><a class="card" href="https://www.amap.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-route"/></svg></span><h4>高德地图</h4><p>国内道路、地点搜索与路线规划。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.amap.com/" data-name="高德地图" aria-label="收藏 高德地图"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 </div></div>
 <div class="tool-group" data-group="elec"><h3>电工计算与电气参数</h3><div class="grid">
-<div class="tool" data-id="https://diangong.org/" data-search="电工计算器 欧姆定律、三相功率、电缆压降与线径估算等。 diangong.org 电工计算与电气参数 电工"><a class="card" href="https://diangong.org/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span><h4>电工计算器</h4><p>欧姆定律、三相功率、电缆压降与线径估算等。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://diangong.org/" data-name="电工计算器" aria-label="收藏 电工计算器"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://electrocalc.lol/zh/" data-search="电气计算与选型 三相电流、电机、功率因数、电缆压降等计算。 electrocalc.lol 电工计算与电气参数 电工"><a class="card" href="https://electrocalc.lol/zh/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span><h4>电气计算与选型</h4><p>三相电流、电机、功率因数、电缆压降等计算。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://electrocalc.lol/zh/" data-name="电气计算与选型" aria-label="收藏 电气计算与选型"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://www.dd-cat.cn/tools/ac-power-grid" data-search="单相 / 三相功率 计算有功、无功、视在功率及线电流。 www.dd-cat.cn 电工计算与电气参数 电工"><a class="card" href="https://www.dd-cat.cn/tools/ac-power-grid" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg></span><h4>单相 / 三相功率</h4><p>计算有功、无功、视在功率及线电流。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.dd-cat.cn/tools/ac-power-grid" data-name="单相 / 三相功率" aria-label="收藏 单相 / 三相功率"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://beedy.ca/zh/academy/calc-elec.html" data-search="工厂电气计算 功率、电机、功率因数、电压降与电池计算。 beedy.ca 电工计算与电气参数 电工"><a class="card" href="https://beedy.ca/zh/academy/calc-elec.html" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></span><h4>工厂电气计算</h4><p>功率、电机、功率因数、电压降与电池计算。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://beedy.ca/zh/academy/calc-elec.html" data-name="工厂电气计算" aria-label="收藏 工厂电气计算"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://www.rapidtables.com/calc/electric/index.html" data-search="电气计算工具 欧姆定律、功率、电流、电压降与电能换算。 rapidtables.com 电工计算与电气参数 电工"><a class="card" href="https://www.rapidtables.com/calc/electric/index.html" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bolt"/></svg></span><h4>电气计算工具</h4><p>欧姆定律、功率、电流、电压降与电能换算。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.rapidtables.com/calc/electric/index.html" data-name="电气计算工具" aria-label="收藏 电气计算工具"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://www.omnicalculator.com/physics/three-phase" data-search="三相功率计算器 按线电压、电流及功率因数估算三相有功、无功与视在功率。 omnicalculator.com 电工计算与电气参数 电工"><a class="card" href="https://www.omnicalculator.com/physics/three-phase" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wave"/></svg></span><h4>三相功率计算器</h4><p>按线电压、电流及功率因数估算三相有功、无功与视在功率。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.omnicalculator.com/physics/three-phase" data-name="三相功率计算器" aria-label="收藏 三相功率计算器"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://www.rapidtables.com/calc/electric/power-calculator.html" data-search="交流功率计算器 计算交流单相或三相有功、无功、视在功率及功率因数。 www.rapidtables.com 电工计算与电气参数 电工"><a class="card" href="https://www.rapidtables.com/calc/electric/power-calculator.html" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plug"/></svg></span><h4>交流功率计算器</h4><p>计算交流单相或三相有功、无功、视在功率及功率因数。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.rapidtables.com/calc/electric/power-calculator.html" data-name="交流功率计算器" aria-label="收藏 交流功率计算器"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://www.omnicalculator.com/physics/voltage-drop" data-search="电缆压降估算 按导体材质、截面、长度和负载估算电压降。 omnicalculator.com 电工计算与电气参数 电工"><a class="card" href="https://www.omnicalculator.com/physics/voltage-drop" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></span><h4>电缆压降估算</h4><p>按导体材质、截面、长度和负载估算电压降。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.omnicalculator.com/physics/voltage-drop" data-name="电缆压降估算" aria-label="收藏 电缆压降估算"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://openstd.samr.gov.cn/" data-search="国家标准全文公开系统 查询国家标准状态、编号和公开文本。 openstd.samr.gov.cn 电工计算与电气参数 电工"><a class="card" href="https://openstd.samr.gov.cn/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-doc"/></svg></span><h4>国家标准全文公开系统</h4><p>查询国家标准状态、编号和公开文本。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://openstd.samr.gov.cn/" data-name="国家标准全文公开系统" aria-label="收藏 国家标准全文公开系统"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://www.electrical-installation.org/" data-search="电气安装技术指南 查阅低压配电、电缆、保护与电能质量技术资料。 www.electrical-installation.org 电工计算与电气参数 电工"><a class="card" href="https://www.electrical-installation.org/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-book"/></svg></span><h4>电气安装技术指南</h4><p>查阅低压配电、电缆、保护与电能质量技术资料。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.electrical-installation.org/" data-name="电气安装技术指南" aria-label="收藏 电气安装技术指南"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 </div></div>
 <div class="tool-group" data-group="net"><h3>网络与域名</h3><div class="grid">
 <div class="tool" data-id="https://dash.cloudflare.com/" data-search="cloudflare dashboard 管理域名、dns、workers、pages、ssl 与流量。 dash.cloudflare.com 网络与域名 域名网络"><a class="card" href="https://dash.cloudflare.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg></span><h4>Cloudflare Dashboard</h4><p>管理域名、DNS、Workers、Pages、SSL 与流量。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://dash.cloudflare.com/" data-name="Cloudflare Dashboard" aria-label="收藏 Cloudflare Dashboard"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://ipinfo.io/" data-search="ipinfo 查询 ip 地址、asn、运营商和网络归属信息。 ipinfo.io 网络与域名 域名网络"><a class="card" href="https://ipinfo.io/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ip"/></svg></span><h4>IPinfo</h4><p>查询 IP 地址、ASN、运营商和网络归属信息。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://ipinfo.io/" data-name="IPinfo" aria-label="收藏 IPinfo"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://ip.sb/" data-search="ip 地址查询 查看公网 ip、ip 归属地及网络信息。 ip.sb 网络与域名 域名网络"><a class="card" href="https://ip.sb/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ip"/></svg></span><h4>IP 地址查询</h4><p>查看公网 IP、IP 归属地及网络信息。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://ip.sb/" data-name="IP 地址查询" aria-label="收藏 IP 地址查询"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://whatismyipaddress.com/" data-search="ip 地址查询 查看公网 ip、ip 归属地及网络信息。 whatismyipaddress.com 网络与域名 域名网络"><a class="card" href="https://whatismyipaddress.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-ip"/></svg></span><h4>公网 IP 查询</h4><p>查看公网 IP、地理位置、运营商及网络信息。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://whatismyipaddress.com/" data-name="公网 IP 查询" aria-label="收藏 公网 IP 查询"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://dnschecker.org/" data-search="dns 全球检测 检查 a、aaaa、cname 等记录解析。 dnschecker.org 网络与域名 域名网络"><a class="card" href="https://dnschecker.org/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-dns"/></svg></span><h4>DNS 全球检测</h4><p>检查 A、AAAA、CNAME 等记录解析。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://dnschecker.org/" data-name="DNS 全球检测" aria-label="收藏 DNS 全球检测"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://www.whatsmydns.net/" data-search="dns 传播查询 查看域名解析在不同地区的生效情况。 www.whatsmydns.net 网络与域名 域名网络"><a class="card" href="https://www.whatsmydns.net/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-dns"/></svg></span><h4>DNS 传播查询</h4><p>查看域名解析在不同地区的生效情况。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.whatsmydns.net/" data-name="DNS 传播查询" aria-label="收藏 DNS 传播查询"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://speed.cloudflare.com/" data-search="网络速度测试 测试下载、上传、延迟和抖动。 speed.cloudflare.com 网络与域名 域名网络"><a class="card" href="https://speed.cloudflare.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cloud"/></svg></span><h4>网络速度测试</h4><p>测试下载、上传、延迟和抖动。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://speed.cloudflare.com/" data-name="网络速度测试" aria-label="收藏 网络速度测试"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
@@ -224,9 +301,9 @@ footer{border-top:1px solid var(--line);padding:24px 0 34px;color:var(--dim);fon
 </div></div>
 <div class="tool-group" data-group="ops"><h3>网络诊断与运维</h3><div class="grid">
 <div class="tool" data-id="https://www.tcping.cn/tools" data-search="tcping 工具中心 ping、tcping、mtr、dns、ipv6 与网站检测。 www.tcping.cn 网络诊断与运维 诊断运维"><a class="card" href="https://www.tcping.cn/tools" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-pulse"/></svg></span><h4>TCPING 工具中心</h4><p>Ping、TCPing、MTR、DNS、IPv6 与网站检测。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.tcping.cn/tools" data-name="TCPING 工具中心" aria-label="收藏 TCPING 工具中心"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://www.3t.com/" data-search="3t 网络拨测 多地区 ping、路由追踪、dns、ssl 与测速。 www.3t.com 网络诊断与运维 诊断运维"><a class="card" href="https://www.3t.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg></span><h4>3T 网络拨测</h4><p>多地区 Ping、路由追踪、DNS、SSL 与测速。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.3t.com/" data-name="3T 网络拨测" aria-label="收藏 3T 网络拨测"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://wardterm.com/zh/tools/" data-search="综合网络检测 ip、dns、端口、ssl、路由与子网计算。 wardterm.com 网络诊断与运维 诊断运维"><a class="card" href="https://wardterm.com/zh/tools/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></span><h4>综合网络检测</h4><p>IP、DNS、端口、SSL、路由与子网计算。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://wardterm.com/zh/tools/" data-name="综合网络检测" aria-label="收藏 综合网络检测"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
-<div class="tool" data-id="https://www.idcd.com/" data-search="网络拨测平台 多节点检测延迟、丢包、dns 与 http 可用性。 www.idcd.com 网络诊断与运维 诊断运维"><a class="card" href="https://www.idcd.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg></span><h4>网络拨测平台</h4><p>多节点检测延迟、丢包、DNS 与 HTTP 可用性。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://www.idcd.com/" data-name="网络拨测平台" aria-label="收藏 网络拨测平台"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://globalping.io/" data-search="3t 网络拨测 多地区 ping、路由追踪、dns、ssl 与测速。 globalping.io 网络诊断与运维 诊断运维"><a class="card" href="https://globalping.io/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg></span><h4>全球网络拨测</h4><p>从全球探针执行 Ping、Traceroute、DNS、MTR 与 HTTP 测试。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://globalping.io/" data-name="全球网络拨测" aria-label="收藏 全球网络拨测"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://atlas.ripe.net/" data-search="RIPE Atlas 网络测量 ip、dns、端口、ssl、路由与子网计算。 atlas.ripe.net 网络诊断与运维 诊断运维"><a class="card" href="https://atlas.ripe.net/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-gear"/></svg></span><h4>RIPE Atlas 网络测量</h4><p>基于 RIPE NCC 全球探针查看 Ping、Traceroute、DNS、TLS 等测量。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://atlas.ripe.net/" data-name="RIPE Atlas 网络测量" aria-label="收藏 RIPE Atlas 网络测量"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
+<div class="tool" data-id="https://ipinfo.io/tools" data-search="IPinfo 全球探测 多节点检测延迟、丢包、dns 与 http 可用性。 ipinfo.io 网络诊断与运维 诊断运维"><a class="card" href="https://ipinfo.io/tools" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-radar"/></svg></span><h4>IPinfo 全球探测</h4><p>使用 IPinfo 探测网络检查全球节点延迟与路由。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://ipinfo.io/tools" data-name="IPinfo 全球探测" aria-label="收藏 IPinfo 全球探测"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://bgp.tools/" data-search="bgp 路由查询 查看 ip、asn、前缀和网络路由信息。 bgp.tools 网络诊断与运维 诊断运维"><a class="card" href="https://bgp.tools/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-nodes"/></svg></span><h4>BGP 路由查询</h4><p>查看 IP、ASN、前缀和网络路由信息。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://bgp.tools/" data-name="BGP 路由查询" aria-label="收藏 BGP 路由查询"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 <div class="tool" data-id="https://mxtoolbox.com/" data-search="mxtoolbox dns、邮件记录、黑名单与域名诊断。 mxtoolbox.com 网络诊断与运维 诊断运维"><a class="card" href="https://mxtoolbox.com/" target="_blank" rel="noopener noreferrer"><span class="icon"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg></span><h4>MXToolbox</h4><p>DNS、邮件记录、黑名单与域名诊断。</p></a><button class="fav" type="button" aria-pressed="false" data-id="https://mxtoolbox.com/" data-name="MXToolbox" aria-label="收藏 MXToolbox"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-star"/></svg></button></div>
 </div></div>
@@ -330,7 +407,7 @@ if(tt){
 /* ── 开源项目：读取 GitHub 公开仓库（失败时整块保持隐藏） ── */
 var sec=$('#projects'),grid=$('#project-grid'),nav=$('#nav-projects');
 if(sec&&grid){
-  var SKIP=['test','zqcnbi.github.io','.github'],CK='zq-repos',TTL=36e5;
+  var SKIP=['test','test1','zqcnbi.github.io','.github'],CK='zq-repos',TTL=36e5;
   var render=function(list){
     if(!list.length)return;
     list.forEach(function(r){
