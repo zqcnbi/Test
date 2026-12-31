@@ -67,6 +67,9 @@ footer{margin-top:36px}
 <script>
 (function(){
 var $=function(s){return document.querySelector(s)},items=[],type='all';
+var CACHE_KEY='zq-downloads-cache';
+function saveCache(){try{localStorage.setItem(CACHE_KEY,JSON.stringify({t:Date.now(),items:items}))}catch(e){}}
+function loadCache(){try{var c=JSON.parse(localStorage.getItem(CACHE_KEY));if(c&&Array.isArray(c.items)&&c.items.length){items=c.items;render();return true}}catch(e){}return false}
 var labels={apk:'APK',archive:'ZIP / RAR',pdf:'PDF',image:'图片',video:'视频'};
 var icons={apk:'APK',archive:'ZIP',pdf:'PDF',image:'IMG',video:'VIDEO'};
 function loadCatalog(){
@@ -111,9 +114,11 @@ fetch('https://api.github.com/repos/zqcnbi/Test/releases?per_page=100',{headers:
   });
  });
  items.sort(function(a,b){return (b.updatedAt||'').localeCompare(a.updatedAt||'')});
- if(items.length===0){loadCatalog();return;}
+ if(items.length===0){if(!loadCache())loadCatalog();return;}
+ saveCache();
  render();
 }).catch(function(error){
+ if(loadCache()){$('#count').textContent='共 '+items.length+' 项资源（缓存）';return;}
  $('#count').textContent=error.message;
  loadCatalog();
 });
